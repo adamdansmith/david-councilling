@@ -16,7 +16,7 @@ The public site works without bindings. Its contact form will display an error u
 
 ## Contact form
 
-The pre-redesign site had no email address in its source and its form posted to `#` without delivery code. The Wix form's inbox cannot be determined publicly. For email delivery, verify a sender domain with Resend and set encrypted Pages secrets `RESEND_API_KEY`, `CONTACT_FROM` (for example `David Billington Counselling <website@thejourneytowholeness.com>`) and `CONTACT_TO` (the inbox that should receive enquiries). Test receipt and reply-to before publishing the form as ready. Enquiries are not stored on the website.
+Configure Cloudflare Email Service with a sending domain and a verified destination. Set Pages variables CF_ACCOUNT_ID and CONTACT_FROM (a sender on that domain), and secret CF_EMAIL_TOKEN with Email Sending Write permission on that account. Redeploy. Under /admin/ → Website text → Contact form delivery, save your verified test address. Send a dummy enquiry and check Reply. Before launch, verify the final inbox, save it in the editor, and confirm delivery there. The private destination uses a separate SITE_CONTENT KV key. Enquiries are not stored by the form.
 
 Confirm copy, fee, availability, BACP status and a privacy notice with David before public launch. The portrait is the image already present in the original repository.
 
