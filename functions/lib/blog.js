@@ -1,3 +1,4 @@
+export const siteOrigin = 'https://thejourneytowholeness.com';
 export const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const inline=value=>{
   const source=String(value),parts=[];let last=0;
@@ -16,4 +17,30 @@ export async function allPosts(env){try{const data=await env.SITE_CONTENT?.get('
 export const publicPosts=posts=>posts.filter(p=>p.status==='published').sort((a,b)=>String(b.publishedAt).localeCompare(String(a.publishedAt)));
 export const slugify=value=>String(value).normalize('NFKD').toLowerCase().replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-').slice(0,70)||'article';
 export const pageHeaders={'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
-export function shell({title,description,canonical,body}){const t=escapeHtml(title),d=escapeHtml(description),c=escapeHtml(canonical);return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9e9e2"><title>${t}</title><meta name="description" content="${d}"><link rel="canonical" href="${c}"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/blog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="header"><a class="brand" href="/">David Billington <span>Counselling</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#sessions">Sessions &amp; fees</a><a href="/blog" aria-current="page">Blog</a><a class="nav-contact" href="/#contact">Get in touch</a></nav></header><main id="main">${body}</main><footer><span>© ${new Date().getFullYear()} David Billington · Registered Member MBACP</span><a href="https://www.bacp.co.uk/therapists/399649/david-billington/waterlooville-po8">View BACP profile</a><a href="/">Home</a></footer></body></html>`}
+export function shell({title,description,canonical,body}){const t=escapeHtml(title),d=escapeHtml(description),c=escapeHtml(canonical);return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9e9e2"><title>${t}</title><meta name="description" content="${d}"><link rel="canonical" href="${c}">
+<meta property="og:site_name" content="David Billington Counselling">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="${canonical === siteOrigin + '/blog' ? 'website' : 'article'}">
+<meta property="og:title" content="${t}">
+<meta property="og:description" content="${d}">
+<meta property="og:url" content="${c}">
+<meta property="og:image" content="${siteOrigin}/david-headshot.jpg">
+<meta property="og:image:alt" content="David Billington">
+<meta name="twitter:card" content="summary">
+${canonical === siteOrigin + '/blog' ? blogSchema(title, description) : ''}
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/blog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="header"><a class="brand" href="/">David Billington <span>Counselling</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#sessions">Sessions &amp; fees</a><a href="/blog" aria-current="page">Blog</a><a class="nav-contact" href="/#contact">Get in touch</a></nav></header><main id="main">${body}</main><footer><span>© ${new Date().getFullYear()} David Billington · Registered Member MBACP</span><a href="https://www.bacp.co.uk/therapists/399649/david-billington/waterlooville-po8">View BACP profile</a><a href="/">Home</a></footer></body></html>`}
+
+function blogSchema(title, description) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': siteOrigin + '/blog#blog',
+    url: siteOrigin + '/blog',
+    name: title,
+    description,
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': siteOrigin + '/#website' },
+    author: { '@type': 'Person', '@id': siteOrigin + '/#david', name: 'David Billington', url: siteOrigin + '/' }
+  };
+  return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
+}
