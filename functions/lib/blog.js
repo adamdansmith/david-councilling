@@ -28,7 +28,10 @@ export function shell({title,description,canonical,body}){const t=escapeHtml(tit
 <meta property="og:image:alt" content="David Billington">
 <meta name="twitter:card" content="summary">
 ${canonical === siteOrigin + '/blog' ? blogSchema(title, description) : ''}
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/blog.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="header"><a class="brand" href="/">David Billington <span>Counselling</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#sessions">Sessions &amp; fees</a><a href="/blog" aria-current="page">Blog</a><a class="nav-contact" href="/#contact">Get in touch</a></nav></header><main id="main">${body}</main><footer><span>© ${new Date().getFullYear()} David Billington · Registered Member MBACP</span><a href="https://www.bacp.co.uk/therapists/399649/david-billington/waterlooville-po8">View BACP profile</a><a href="/">Home</a></footer></body></html>`}
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/blog.css"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+</head><body><a class="skip" href="#main">Skip to content</a><header class="header"><a class="brand" href="/">David Billington <span>Counselling</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#sessions">Sessions &amp; fees</a><a href="/blog" aria-current="page">Blog</a><a class="nav-contact" href="/#contact">Get in touch</a></nav></header><main id="main">${body}</main><footer><span>© ${new Date().getFullYear()} David Billington · Registered Member MBACP</span><a href="https://www.bacp.co.uk/therapists/399649/david-billington/waterlooville-po8">View BACP profile</a><a href="/">Home</a></footer></body></html>`}
 
 function blogSchema(title, description) {
   const data = {
